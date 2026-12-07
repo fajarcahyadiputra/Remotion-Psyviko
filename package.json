@@ -10,9 +10,17 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "@remotion/media-utils": "4.0.547",
+    "@remotion/tailwind-v4": "4.0.547",
+    "@remotion/transitions": "4.0.547",
+    "@remotion/zod-types": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.547"
+    "remotion": "4.0.547",
+    "tone": "^15.1.22",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.547",
@@ -23,10 +31,17 @@
     "typescript": "5.9.3"
   },
   "scripts": {
+    "predev": "node scripts/sync-music-catalog.mjs",
     "dev": "remotion studio",
+    "prebuild": "node scripts/sync-music-catalog.mjs",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "typecheck": "tsc --noEmit",
+    "gen:sfx": "node scripts/generate-placeholder-sfx.mjs",
+    "gen:score": "node scripts/render-tone-score.mjs",
+    "sync:music": "node scripts/sync-music-catalog.mjs",
+    "verify": "node scripts/verify-frames.mjs"
   },
   "allowScripts": {
     "esbuild": false
